@@ -8,6 +8,10 @@ use App\Models\MataKuliah;
 use App\Models\Fakultas;
 use App\Models\Departemen;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel; // <-- TAMBAHKAN INI
+use App\Imports\MataKuliahImport;    // <-- TAMBAHKAN INI
+use App\Exports\MataKuliahTemplateExport;
+use App\Exports\MataKuliahExport;
 
 
 class DashboardController extends Controller
@@ -59,6 +63,7 @@ class DashboardController extends Controller
             ->addSelect(DB::raw('COUNT(DISTINCT CASE WHEN mata_kuliah.Metode = "PjBL" THEN mata_kuliah.Kode_mk END) as count_pjbl'))
             // Hitung CBM
             ->addSelect(DB::raw('COUNT(DISTINCT CASE WHEN mata_kuliah.Metode = "CBM" THEN mata_kuliah.Kode_mk END) as count_cbm'))
+            ->addSelect(DB::raw('COUNT(DISTINCT CASE WHEN mata_kuliah.Metode = "Biasa" THEN mata_kuliah.Kode_mk END) as count_biasa'))
             // Gabungkan tabel
             ->leftJoin('departemen', 'fakultas.id_fakultas', '=', 'departemen.id_fakultas')
             ->leftJoin('mata_kuliah', 'departemen.id_departemen', '=', 'mata_kuliah.id_departemen');
@@ -165,5 +170,40 @@ class DashboardController extends Controller
         return view('rektorat.dashboard.detail_matkul', [
             'matakuliah' => $matakuliah
         ]);
+    }
+    public function importMataKuliah(Request $request, Departemen $departemen)
+    {
+        // 1. Validasi File
+        $request->validate([
+            'file_excel' => 'required|mimes:xlsx,xls,csv|max:2048', // Max 2MB
+        ]);
+
+        try {
+            // 2. Proses Import
+            // Kita kirim ID departemen ke class Import
+            Excel::import(new MataKuliahImport($departemen->id_departemen), $request->file('file_excel'));
+
+            return back()->with('success', 'Data Mata Kuliah berhasil diimport ke departemen ' . $departemen->Nama_departemen);
+
+        } catch (\Exception $e) {
+            // Tangkap error (misal duplikat Kode MK)
+            return back()->withErrors('Gagal import: ' . $e->getMessage());
+        }
+    }
+    public function exportMataKuliah(Request $request, Departemen $departemen)
+    {
+        // Ambil data matkul berdasarkan departemen (bisa ditambah filter semester jika mau)
+        $query = MataKuliah::where('id_departemen', $departemen->id_departemen);
+        
+        // Jika ingin filter semester ikut ter-export, uncomment baris ini:
+        // if ($request->has('semester')) {
+        //     $query->where('Semester_mk', $request->input('semester'));
+        // }
+
+        $matakuliah = $query->orderBy('Semester_mk')->get();
+
+        $namaFile = 'Data_Matkul_' . str_replace(' ', '_', $departemen->Nama_departemen) . '.xlsx';
+
+        return Excel::download(new MataKuliahExport($departemen, $matakuliah), $namaFile);
     }
 }

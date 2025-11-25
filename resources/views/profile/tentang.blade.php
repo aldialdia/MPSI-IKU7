@@ -68,7 +68,7 @@
                             <h5 class="card-title">Revin Pahlevi</h5>
                             <p class="text-muted small">Sistem Informasi</p>
                             <blockquote class="blockquote fst-italic text-success-emphasis bg-success-subtle border-start border-success border-5 p-3 small">
-                                "Tidak semua hal sesuai harapan, maka bawa santai saja 😏"
+                                "If you're hungry, eat"
                             </blockquote>
                             <p class="text-muted small mt-2"> Project Manager</p>
                             <div>

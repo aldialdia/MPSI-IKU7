@@ -104,6 +104,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/penilaian/{matakuliah}', [PenilaianController::class, 'index'])->name('penilaian.index');
         Route::post('/penilaian/{matakuliah}/mahasiswa', [PenilaianController::class, 'storeMahasiswa'])->name('penilaian.store_mahasiswa');
         Route::post('/penilaian/{matakuliah}/nilai', [PenilaianController::class, 'storeNilai'])->name('penilaian.store_nilai');
+        Route::post('/dashboard/departemen/{departemen}/import', [RektoratDashboard::class, 'importMataKuliah'])->name('dashboard.departemen.import');
+        Route::get('/dashboard/departemen/{departemen}/export', [RektoratDashboard::class, 'exportMataKuliah'])->name('dashboard.departemen.export');
     });
 
 

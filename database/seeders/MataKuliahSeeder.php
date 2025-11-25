@@ -18,27 +18,28 @@ class MataKuliahSeeder extends Seeder
     public function run(): void
     {
         // 1. Kosongkan tabel terkait
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;'); 
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         MataKuliah::truncate();
         KomponenPenilaian::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;'); 
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         // 2. Ambil data Dosen & Departemen
         $dosen1 = User::where('email', 'Dosen1@gmail.com')->first();
 
-        $departemenTI = Departemen::where('Nama_departemen', 'Teknik Informatika')->first();
-        $departemenSI = Departemen::where('Nama_departemen', 'Sistem Informasi')->first();
-        $departemenTM = Departemen::where('Nama_departemen', 'Teknik Mesin')->first();
-        $departemenTS = Departemen::where('Nama_departemen', 'Teknik Sipil')->first();
-        $departemenMAN = Departemen::where('Nama_departemen', 'Manajemen')->first();
-        $departemenAK = Departemen::where('Nama_departemen', 'Akuntansi')->first();
-        $departemenMT = Departemen::where('Nama_departemen', 'Matematika')->first();
-        $departemenFM = Departemen::where('Nama_departemen', 'Fisika')->first();
-        $departemenAGR = Departemen::where('Nama_departemen', 'Agroteknologi')->first();
-        $departemenPM = Departemen::where('Nama_departemen', 'Pendidikan Matematika')->first();
-        $departemenHJ = Departemen::where('Nama_departemen', 'Ilmu Hukum')->first();
-        $departemenKED = Departemen::where('Nama_departemen', 'Pendidikan Dokter')->first();
-        $departemenIK = Departemen::where('Nama_departemen', 'Ilmu Komunikasi')->first();
+        $departemenTI = Departemen::where('Nama_departemen', 'S1 Teknik Informatika')->first();
+        $departemenSI = Departemen::where('Nama_departemen', 'S1 Sistem Informasi')->first();
+        $departemenTM = Departemen::where('Nama_departemen', 'S1 Teknik Mesin')->first();
+        $departemenTS = Departemen::where('Nama_departemen', 'S1 Teknik Sipil')->first();
+        $departemenMAN = Departemen::where('Nama_departemen', 'S1 Manajemen')->first();
+        $departemenAK = Departemen::where('Nama_departemen', 'S1 Akuntansi')->first();
+        $departemenMT = Departemen::where('Nama_departemen', 'S1 Matematika')->first();
+        $departemenFM = Departemen::where('Nama_departemen', 'S1 Fisika')->first();
+        $departemenAGR = Departemen::where('Nama_departemen', 'S1 Agroteknologi')->first();
+        $departemenPM = Departemen::where('Nama_departemen', 'S1 Pendidikan Matematika')->first();
+        $departemenHJ = Departemen::where('Nama_departemen', 'S1 Ilmu Hukum')->first();
+        $departemenKED = Departemen::where('Nama_departemen', 'S1 Pendidikan Dokter')->first();
+        $departemenIK = Departemen::where('Nama_departemen', 'S1 Ilmu Komunikasi')->first();
+
 
         // Variabel untuk menampung mata kuliah yang akan diberi komponen
         $mk1 = null;
@@ -51,7 +52,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => $dosen1 ? $dosen1->id : null,
                 'id_departemen' => $departemenTI->id_departemen,
                 'Nama_mk' => 'Algoritma dan Pemrograman',
-                'Semester_mk' => 1,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 4,
                 'Metode' => 'Biasa'
             ]);
@@ -61,7 +62,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenTI->id_departemen,
                 'Nama_mk' => 'Struktur Data',
-                'Semester_mk' => 3,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -73,7 +74,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenSI->id_departemen,
                 'Nama_mk' => 'Analisis dan Perancangan Sistem',
-                'Semester_mk' => 5,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -85,7 +86,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenTM->id_departemen,
                 'Nama_mk' => 'Teknik Material',
-                'Semester_mk' => 3,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -97,7 +98,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenTS->id_departemen,
                 'Nama_mk' => 'Mekanika Tanah',
-                'Semester_mk' => 5,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -109,7 +110,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenMAN->id_departemen,
                 'Nama_mk' => 'Manajemen Keuangan',
-                'Semester_mk' => 4,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -121,7 +122,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenAK->id_departemen,
                 'Nama_mk' => 'Akuntansi Dasar',
-                'Semester_mk' => 2,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -133,7 +134,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenMT->id_departemen,
                 'Nama_mk' => 'Calculus I',
-                'Semester_mk' => 1,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 4,
                 'Metode' => null
             ]);
@@ -145,7 +146,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenFM->id_departemen,
                 'Nama_mk' => 'Fisika Dasar',
-                'Semester_mk' => 1,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 4,
                 'Metode' => null
             ]);
@@ -157,7 +158,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenAGR->id_departemen,
                 'Nama_mk' => 'Dasar-Dasar Agronomi',
-                'Semester_mk' => 2,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -169,7 +170,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenPM->id_departemen,
                 'Nama_mk' => 'Metode Pengajaran Matematika',
-                'Semester_mk' => 2,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -181,7 +182,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenHJ->id_departemen,
                 'Nama_mk' => 'Pengantar Hukum',
-                'Semester_mk' => 1,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
@@ -193,7 +194,7 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenKED->id_departemen,
                 'Nama_mk' => 'Ilmu Kedokteran Dasar',
-                'Semester_mk' => 1,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 6,
                 'Metode' => null
             ]);
@@ -205,14 +206,14 @@ class MataKuliahSeeder extends Seeder
                 'user_id' => null,
                 'id_departemen' => $departemenIK->id_departemen,
                 'Nama_mk' => 'Dasar-Dasar Komunikasi',
-                'Semester_mk' => 1,
+                'Semester_mk' => 'Ganjil 2024/2025',
                 'SKS' => 3,
                 'Metode' => null
             ]);
         }
 
         // 5. Buat Komponen Penilaian (Hanya untuk MK yang sudah di-set)
-        
+
         // Pastikan $mk1 berhasil dibuat sebelum membuat komponen
         if ($mk1) {
             KomponenPenilaian::create(['kode_mk' => $mk1->Kode_mk, 'nama_komponen' => 'Partisipasi', 'persentase' => 10]);
